@@ -21,6 +21,18 @@ export interface TicketResponse {
   closedAt: string | null;
 }
 
+export interface TicketRequest {
+  titulo: string;
+  descripcion: string;
+  prioridad: Priority;
+  categoriaId: number;
+}
+
 export const ticketsApi = {
   list: () => http<ApiResponse<TicketResponse[]>>("/api/tickets"),
+  create: (request: TicketRequest) =>
+    http<ApiResponse<TicketResponse>>("/api/tickets", {
+      method: "POST",
+      body: JSON.stringify(request),
+    }),
 };
