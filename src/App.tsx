@@ -1,6 +1,7 @@
 import { useAuth } from './context/AuthContext'
 import LoginPage from './pages/LoginPage'
 import PrivateRoute from './components/PrivateRoute'
+import TicketsPage from './pages/TicketsPage'
 
 function App() {
   const { token, user, loading, logout } = useAuth();
@@ -40,7 +41,9 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col font-sans justify-center items-center p-4">
+    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col font-sans items-center p-6 gap-6">
+      
+      {/* Tarjeta de Sesión */}
       <div className="bg-white border border-gray-300 rounded-lg p-6 shadow-sm w-full max-w-md">
         <h2 className="text-xl font-bold text-gray-800 text-center mb-4">
           Autenticación Completa
@@ -71,8 +74,14 @@ function App() {
           </div>
         </div>
 
-        {/* Acciones de navegación y sesión */}
+        {/* Acciones */}
         <div className="flex flex-col gap-2">
+          <button
+            onClick={() => { window.location.pathname = "/protejida"; }}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded text-sm cursor-pointer transition duration-200"
+          >
+            Ir a Ruta Protegida (/protejida)
+          </button>
           <button
             onClick={logout}
             className="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 rounded text-sm cursor-pointer transition duration-200"
@@ -81,8 +90,13 @@ function App() {
           </button>
         </div>
       </div>
+
+      {/* Listado de Tickets (Punto 2) */}
+      <TicketsPage />
+
     </div>
   );
 }
 
 export default App;
+
